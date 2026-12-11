@@ -116,28 +116,20 @@ resources/views/
   auth/                    login, register
   admin/                   dashboard, categories/, users/, items/, alerts/, posts/
 routes/web.php
-```
-
-## Database (ER summary)
 
 ```
-users 1─∞ items 1─∞ borrow_requests ∞─1 users (borrower)
-categories 1─∞ items
-users 1─∞ alerts ∞─∞ users          (pivot: alert_confirmations = "Same here")
-users 1─∞ posts 1─∞ comments ∞─1 users
-```
-Draw the diagram at https://dbdiagram.io and add the screenshot here.
 
 ## Screenshots
 <img width="975" height="457" alt="image" src="https://github.com/user-attachments/assets/3b92f1fe-a72d-4d7f-9634-f7b58c6e70ff" />
-
-, items list, item detail, borrow requests, alerts, post + comments, admin dashboard)*
+<img width="1870" height="825" alt="image" src="https://github.com/user-attachments/assets/5bd9695c-f3aa-42cd-af39-b43e70dada55" />
+<img width="1746" height="596" alt="image" src="https://github.com/user-attachments/assets/28dd30d3-e456-4b8b-9162-14b69650a329" />
+<img width="1839" height="857" alt="image" src="https://github.com/user-attachments/assets/f1df2b36-26c3-4d20-b422-a0fa3d94d2ca" />
 
 ## Team
 | Member | Responsibility |
 |---|---|
 | Hassan Abbas | Setup, authentication, layouts, middleware, Module 1 (Share & Borrow), admin panel |
-| `<friend name>` | Module 2 (Community Alerts), Module 3 (Posts & Comments), README, testing |
+| Adnan | Module 2 (Community Alerts), Module 3 (Posts & Comments), README, testing |
 
 ## Tech
 Laravel 12 · PHP 8.2+ · MySQL · Blade · Bootstrap 5 · Garo Estate · AdminLTE 4 · Git/GitHub
