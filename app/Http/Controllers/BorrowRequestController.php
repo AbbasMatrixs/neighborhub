@@ -61,7 +61,9 @@ class BorrowRequestController extends Controller
             return back()->with('error', 'This item is already lent out.');
         }
 
-        $borrowRequest->update(['status' => $status]);
+        // status is intentionally not mass-assignable on BorrowRequest, so assign directly.
+        $borrowRequest->status = $status;
+        $borrowRequest->save();
 
         // Why: the item is "out" only between accepted and returned; rejecting changes nothing.
         if ($status === 'accepted') {
