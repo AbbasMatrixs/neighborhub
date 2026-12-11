@@ -131,7 +131,8 @@ users 1─∞ posts 1─∞ comments ∞─1 users
 Draw the diagram at https://dbdiagram.io and add the screenshot here.
 
 ## Screenshots
-*(add screenshots of: home, items list, item detail, borrow requests, alerts, post + comments, admin dashboard)*
+![Uploading image.png…]()
+, items list, item detail, borrow requests, alerts, post + comments, admin dashboard)*
 
 ## Team
 | Member | Responsibility |
