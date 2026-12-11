@@ -75,8 +75,7 @@ Open http://127.0.0.1:8000 (Admin panel: http://127.0.0.1:8000/admin)
 | Role | Email | Password |
 |---|---|---|
 | Admin | `admin@neighborhub.test` | `password` |
-| User | `user@neighborhub.test` | `password` |
-| User | `ayesha@neighborhub.test` | `password` |
+| User | `hassan@neighborhub.test` | `password` |
 
 ## How to use
 
