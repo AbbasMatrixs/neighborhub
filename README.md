@@ -3,8 +3,6 @@
 A Laravel web application that connects people living in the same housing society:
 **share and borrow items**, **report and confirm community alerts**, and **post to the community**.
 
-> Final project, Laravel Web Development. Instructor: Qadir Hassan. Team: Hassan Abbas and `<friend name>`.
-
 ## Modules (all with full CRUD)
 
 | Module | What users can do | Entities |
@@ -131,7 +129,8 @@ users 1─∞ posts 1─∞ comments ∞─1 users
 Draw the diagram at https://dbdiagram.io and add the screenshot here.
 
 ## Screenshots
-![Uploading image.png…]()
+<img width="975" height="457" alt="image" src="https://github.com/user-attachments/assets/3b92f1fe-a72d-4d7f-9634-f7b58c6e70ff" />
+
 , items list, item detail, borrow requests, alerts, post + comments, admin dashboard)*
 
 ## Team
