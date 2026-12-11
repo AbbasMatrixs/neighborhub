@@ -84,41 +84,6 @@ Open http://127.0.0.1:8000 (Admin panel: http://127.0.0.1:8000/admin)
 **Admin:** log in and open *Admin panel*: dashboard statistics, category CRUD, and moderation (search + delete)
 for users, items, alerts and posts. Admins can also promote/demote users.
 
-## Folder structure (custom parts)
-
-```
-app/
-  Http/Controllers/        Home, Item, BorrowRequest, Alert, Post, Comment, Profile
-  Http/Controllers/Auth/   Login, Register (extended with phone & area)
-  Http/Controllers/Admin/  Dashboard, Category, User, Item, Alert, Post
-  Http/Middleware/IsAdmin.php
-  Http/Requests/           ItemRequest, AlertRequest, PostRequest
-  Models/                  User, Category, Item, BorrowRequest, Alert, Post, Comment
-  Policies/                ItemPolicy, AlertPolicy, PostPolicy, CommentPolicy
-config/neighborhub.php     area suggestions for forms
-database/
-  factories/               ItemFactory, AlertFactory, PostFactory
-  migrations/              users profile fields, categories, items, borrow_requests, alerts, alert_confirmations, posts, comments
-  seeders/                 DatabaseSeeder (admin + demo users, categories, sample records)
-public/
-  css/theme.css            shared colours + font (website & AdminLTE)
-  garo/                    Garo Estate public skin assets (css, js, fonts, img, garo-bs5.css)
-resources/views/
-  layouts/                 app.blade.php (public Garo + BS5), admin.blade.php (AdminLTE 4)
-  partials/                navbar, footer, flash, areas, admin-sidebar, admin-search
-  components/              item-card, alert-card, post-card
-  items/                   index, show, create, edit, _form
-  borrow_requests/         index (sent & received)
-  alerts/                  index, show, create, edit, _form
-  posts/                   index, show, create, edit, _form
-  comments/                edit
-  profile/                 edit (profile + avatar upload)
-  auth/                    login, register
-  admin/                   dashboard, categories/, users/, items/, alerts/, posts/
-routes/web.php
-
-```
-
 ## Screenshots
 <img width="975" height="457" alt="image" src="https://github.com/user-attachments/assets/3b92f1fe-a72d-4d7f-9634-f7b58c6e70ff" />
 <img width="1870" height="825" alt="image" src="https://github.com/user-attachments/assets/5bd9695c-f3aa-42cd-af39-b43e70dada55" />
