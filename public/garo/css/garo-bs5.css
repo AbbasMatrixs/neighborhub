@@ -1,0 +1,475 @@
+/* Compatibility layer for Garo Estate custom CSS on top of Bootstrap 5.3 + theme.css */
+
+/* Restore Bootstrap 5 flexbox grid & offset behavior when style.css is loaded */
+.pull-left { float: left; }
+.pull-right { float: right; }
+
+/* Restore Bootstrap 5 form controls, textareas, checkboxes, and validation states */
+input[type="checkbox"],
+input[type="radio"] {
+  width: auto;
+  height: auto;
+  padding: 0;
+}
+.form-check-input {
+  width: 1em !important;
+  height: 1em !important;
+  padding: 0 !important;
+  border: var(--bs-border-width, 1px) solid var(--bs-border-color, #dee2e6) !important;
+  border-radius: 0.25em;
+}
+.form-check-input[type="radio"] {
+  border-radius: 50%;
+}
+textarea.form-control {
+  height: auto;
+  min-height: 84px;
+}
+.form-control,
+.form-select {
+  color: #334155;
+  border-radius: 0.375rem;
+}
+.form-control::placeholder {
+  color: #94a3b8;
+  opacity: 1;
+}
+.form-control.is-invalid,
+.form-select.is-invalid {
+  border-color: var(--bs-form-invalid-border-color, #dc3545) !important;
+}
+
+/* Restore Bootstrap 5 button variants overridden by Garo's .btn { background-color: rgba(0,0,0,0) } */
+.btn {
+  opacity: 1;
+}
+.btn-primary {
+  background-color: var(--nh-primary, #0f766e);
+  border-color: var(--nh-primary, #0f766e);
+  color: #fff;
+  border-radius: 0.375rem;
+}
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+  background-color: var(--nh-primary-dark, #0b5a54);
+  border-color: var(--nh-primary-dark, #0b5a54);
+  color: #fff;
+}
+.btn-secondary {
+  background-color: #6c757d;
+  border-color: #6c757d;
+  color: #fff;
+}
+.btn-success {
+  background-color: #198754;
+  border-color: #198754;
+  color: #fff;
+}
+.btn-danger {
+  background-color: #dc3545;
+  border-color: #dc3545;
+  color: #fff;
+}
+.btn-warning {
+  background-color: #ffc107;
+  border-color: #ffc107;
+  color: #000;
+}
+.btn-info {
+  background-color: #0dcaf0;
+  border-color: #0dcaf0;
+  color: #000;
+}
+.btn-light {
+  background-color: #f8f9fa;
+  border-color: #f8f9fa;
+  color: #000;
+}
+.btn-dark {
+  background-color: #212529;
+  border-color: #212529;
+  color: #fff;
+}
+.btn-outline-primary {
+  color: var(--nh-primary, #0f766e);
+  border-color: var(--nh-primary, #0f766e);
+  background-color: transparent;
+}
+.btn-outline-primary:hover {
+  background-color: var(--nh-primary, #0f766e);
+  border-color: var(--nh-primary, #0f766e);
+  color: #fff;
+}
+.btn-outline-secondary {
+  color: #6c757d;
+  border-color: #6c757d;
+  background-color: transparent;
+}
+.btn-outline-secondary:hover {
+  background-color: #6c757d;
+  color: #fff;
+}
+.btn-outline-success {
+  color: #198754;
+  border-color: #198754;
+  background-color: transparent;
+}
+.btn-outline-success:hover {
+  background-color: #198754;
+  color: #fff;
+}
+.btn-outline-danger {
+  color: #dc3545;
+  border-color: #dc3545;
+  background-color: transparent;
+}
+.btn-outline-danger:hover {
+  background-color: #dc3545;
+  color: #fff;
+}
+.btn-outline-warning {
+  color: #997404;
+  border-color: #ffc107;
+  background-color: transparent;
+}
+.btn-outline-warning:hover {
+  background-color: #ffc107;
+  color: #000;
+}
+.btn-link {
+  border: 0;
+  background: transparent;
+  color: var(--nh-primary, #0f766e);
+}
+
+/* Restore Bootstrap 5 pagination layout over Garo's BS3 pagination rules */
+.pagination {
+  display: flex;
+  height: auto;
+  margin: 1rem 0;
+  padding-left: 0;
+  list-style: none;
+}
+.pagination > li > a,
+.pagination > li > span,
+.pagination a,
+.pagination span {
+  float: none;
+  line-height: 1.5;
+  border-radius: 0;
+  margin: 0;
+  padding: 0.375rem 0.75rem;
+}
+.pagination .page-item.active .page-link {
+  background-color: var(--nh-primary, #0f766e);
+  border-color: var(--nh-primary, #0f766e);
+  color: #fff;
+}
+
+/* Garo header & navbar refinements for Bootstrap 5 */
+.header-connect {
+  border-bottom: 1px solid #f0f0f0;
+  background: #fff;
+  padding: 8px 0;
+}
+.header-call p {
+  padding-bottom: 0;
+  font-size: 13px;
+}
+.header-social ul {
+  margin-bottom: 0;
+  padding-top: 2px;
+}
+.header-social ul li {
+  display: inline-block;
+  margin-left: 10px;
+}
+.nh-garo-navbar {
+  min-height: 82px;
+  border-bottom: 1px solid #e5e7eb;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  z-index: 1020;
+}
+.nh-garo-navbar .container {
+  padding-top: 0;
+}
+.nh-garo-navbar .navbar-brand {
+  font-size: 22px;
+  font-weight: 700;
+  color: #333;
+  letter-spacing: -0.3px;
+}
+.nh-garo-navbar .navbar-brand span strong {
+  color: var(--nh-accent, #f59e0b);
+}
+.nh-garo-navbar .main-nav {
+  padding-top: 0;
+}
+.nh-garo-navbar .navbar-nav > li > a.nav-link {
+  color: #6b7280;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 12px 16px;
+}
+.nh-garo-navbar .navbar-nav > li > a.nav-link:hover,
+.nh-garo-navbar .navbar-nav > li > a.nav-link.active {
+  color: #111827;
+}
+.nh-garo-navbar .navbar-nav > li > a.nav-link::after {
+  bottom: -14px;
+  height: 4px;
+  background-color: #FDC600;
+}
+.nh-garo-navbar .nav-button {
+  background-color: #555;
+  color: #fff !important;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 2px;
+  display: inline-block;
+}
+.nh-garo-navbar .nav-button.login {
+  background-color: #FDC600;
+  color: #fff !important;
+}
+.nh-garo-navbar .nav-button:hover {
+  background-color: var(--nh-primary, #0f766e);
+  color: #fff !important;
+}
+.nh-garo-navbar .dropdown-menu {
+  border-radius: 4px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  border: 1px solid #e5e7eb;
+}
+.nh-garo-navbar .dropdown-item::after {
+  display: none !important;
+}
+@media (max-width: 991.98px) {
+  .nh-garo-navbar .navbar-nav > li > a.nav-link::after {
+    display: none;
+  }
+}
+
+/* Garo hero slider & search panel adjustments for BS5 */
+.nh-slider-area {
+  position: relative;
+  height: 540px;
+  overflow: hidden;
+}
+.nh-slider-area #bg-slider .item {
+  position: relative;
+}
+.nh-slider-area #bg-slider .item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.58) 0%, rgba(15, 23, 42, 0.72) 100%);
+}
+.nh-slider-area #bg-slider .item img {
+  width: 100%;
+  height: 540px;
+  object-fit: cover;
+}
+.nh-slider-area .slider-content {
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  padding: 0 15px;
+}
+.nh-slider-area .slider-content h2 {
+  color: #FDC600;
+  font-weight: 700;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  margin-bottom: 12px;
+}
+.nh-slider-area .slider-content p {
+  color: #f1f5f9;
+  font-size: 16px;
+  margin-bottom: 28px;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+}
+.nh-slider-area .search-form {
+  padding: 18px 20px;
+  background: rgba(255, 255, 255, 0.97);
+}
+.nh-slider-area .search-form .form-control,
+.nh-slider-area .search-form .form-select {
+  height: 44px;
+  width: 100%;
+  margin-right: 0;
+  color: #334155;
+  background: #fff;
+}
+.nh-slider-area .search-form .search-btn {
+  width: 100%;
+  height: 44px;
+  background-color: #FDC600;
+  color: #fff;
+  font-weight: 600;
+  border: 0;
+  border-radius: 3px;
+}
+.nh-slider-area .search-form .search-btn:hover {
+  background-color: var(--nh-primary, #0f766e);
+}
+@media (max-width: 767.98px) {
+  .nh-slider-area {
+    height: auto;
+    min-height: 470px;
+  }
+  .nh-slider-area #bg-slider .item img {
+    height: 470px;
+  }
+  .nh-slider-area .slider-content {
+    position: relative;
+    top: auto;
+    transform: none;
+    padding: 36px 15px;
+  }
+  .nh-slider-area .slider {
+    position: absolute;
+    inset: 0;
+  }
+}
+
+/* Garo item cards on home page */
+.proerty-th {
+  margin-left: 0;
+}
+.proerty-th .proerty-item {
+  margin: 0;
+  position: relative;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.proerty-th .proerty-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1);
+}
+.proerty-th .proerty-item .item-thumb img {
+  height: 210px;
+  min-height: 210px;
+  max-height: 210px;
+  width: 100%;
+  object-fit: cover;
+  opacity: 0.92;
+}
+.proerty-th .proerty-item .item-entry {
+  padding: 14px;
+}
+.proerty-th .proerty-item .item-entry h5 {
+  font-size: 14px;
+  letter-spacing: 0.8px;
+  margin-bottom: 12px;
+  color: #1f2937;
+}
+.proerty-th .proerty-item .item-entry h5 a {
+  color: #1f2937;
+}
+.proerty-th .proerty-item .item-entry h5 a:hover {
+  color: var(--nh-primary, #0f766e);
+}
+.proerty-th .proerty-item .item-entry h5::after {
+  left: 0;
+  bottom: -10px;
+}
+.proerty-th .proerty-price {
+  font-weight: 600;
+  color: var(--nh-primary, #0f766e);
+}
+.box-tree.more-proerty {
+  background: #fff;
+  border: 1px solid #e6e6e6;
+  padding: 28px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100%;
+}
+.box-tree .item-tree-icon {
+  padding-top: 0;
+  margin-bottom: 12px;
+}
+
+/* Welcome area & count area adjustments */
+.Welcome-area .Welcome-entry {
+  padding: 55px 10px 45px;
+}
+.welcome_text .page-title h2 {
+  position: static;
+  margin: 24px auto;
+  width: 200px;
+  height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  line-height: 1.25;
+  padding: 20px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+.welcome-estate {
+  display: block;
+  text-decoration: none;
+  color: #333;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.welcome-estate:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  color: #111;
+}
+.boy-sale-area .asks-first {
+  background-color: #6b7280;
+  transition: background-color 0.25s ease;
+}
+.boy-sale-area .asks-first:hover {
+  background-color: var(--nh-primary, #0f766e);
+}
+.boy-sale-area .asks-first:hover .asks-first-circle {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-color: #fff;
+}
+
+/* Footer refinements */
+.footer-area .footer {
+  padding: 15px 0 40px;
+}
+.footer-area .footer p {
+  padding-bottom: 10px;
+}
+.footer-blog li {
+  margin-bottom: 14px !important;
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+}
+.footer-blog .blg-thumb {
+  width: 68px;
+  flex-shrink: 0;
+  position: relative;
+}
+.footer-blog .blg-thumb img {
+  width: 68px;
+  height: 52px;
+  object-fit: cover;
+  margin-bottom: 0;
+}
+.footer-blog .blg-date {
+  position: static;
+  display: block;
+  text-align: center;
+  font-size: 10px;
+}
+.footer-copy {
+  padding: 12px 0;
+}
+.footer-copy .bottom-menu ul {
+  margin: 0;
+  padding: 0;
+}
+.footer-copy .bottom-menu ul li a {
+  padding: 4px 10px;
+}

@@ -1,24 +1,66 @@
-<nav class="navbar navbar-expand-lg navbar-dark nh-navbar sticky-top">
+{{-- Garo Estate Top Header Bar --}}
+<div class="header-connect">
     <div class="container">
-        <a class="navbar-brand fw-semibold" href="{{ route('home') }}"><i class="bi bi-houses-fill me-1"></i>NeighborHub</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+        <div class="row align-items-center">
+            <div class="col-md-7 col-sm-8 col-12">
+                <div class="header-half header-call">
+                    <p class="mb-0">
+                        <span><i class="pe-7s-map-marker"></i> Neighbourhood Share &amp; Alerts</span>
+                        <span><i class="pe-7s-mail"></i> hello@neighborhub.test</span>
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-5 col-sm-4 col-12 text-md-end">
+                <div class="header-half header-social">
+                    <ul class="list-inline mb-0">
+                        <li class="list-inline-item"><a href="{{ route('items.index') }}" title="Share &amp; Borrow"><i class="fa fa-cubes"></i></a></li>
+                        <li class="list-inline-item"><a href="{{ route('alerts.index') }}" title="Community Alerts"><i class="fa fa-bullhorn"></i></a></li>
+                        <li class="list-inline-item"><a href="{{ route('posts.index') }}" title="Community Posts"><i class="fa fa-comments"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{{-- End top header --}}
 
-        <div class="collapse navbar-collapse" id="nav">
-            <ul class="navbar-nav me-auto">
-                <li class="nav-item"><a class="nav-link {{ request()->routeIs('items.*') ? 'active' : '' }}" href="{{ route('items.index') }}">Share &amp; Borrow</a></li>
-                <li class="nav-item"><a class="nav-link {{ request()->routeIs('alerts.*') ? 'active' : '' }}" href="{{ route('alerts.index') }}">Alerts</a></li>
-                <li class="nav-item"><a class="nav-link {{ request()->routeIs('posts.*') ? 'active' : '' }}" href="{{ route('posts.index') }}">Community</a></li>
+<nav class="navbar navbar-expand-lg navbar-light navbar-default nh-garo-navbar sticky-top">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="{{ route('home') }}">
+            <i class="bi bi-houses-fill text-primary me-2 fs-3"></i>
+            <span>Neighbor<strong>Hub</strong></span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navigation">
+            <ul class="main-nav navbar-nav ms-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('items.*') ? 'active' : '' }}" href="{{ route('items.index') }}">Share &amp; Borrow</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('alerts.*') ? 'active' : '' }}" href="{{ route('alerts.index') }}">Alerts</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('posts.*') ? 'active' : '' }}" href="{{ route('posts.index') }}">Community</a>
+                </li>
             </ul>
 
-            <ul class="navbar-nav align-items-lg-center">
+            <div class="d-flex align-items-center ms-lg-3 gap-2 mt-2 mt-lg-0">
                 @guest
-                    <li class="nav-item"><a class="nav-link" href="{{ route('login') }}">Login</a></li>
-                    <li class="nav-item"><a class="btn btn-warning btn-sm ms-lg-2" href="{{ route('register') }}">Join now</a></li>
+                    <a class="navbar-btn nav-button login text-decoration-none" href="{{ route('login') }}">Login</a>
+                    <a class="navbar-btn nav-button text-decoration-none" href="{{ route('register') }}">Join now</a>
                 @else
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" data-bs-toggle="dropdown">
-                            <img src="{{ auth()->user()->avatar_url }}" class="nh-avatar me-2" style="width:28px;height:28px" alt="">
-                            {{ auth()->user()->name }}
+                    <a class="navbar-btn nav-button text-decoration-none d-none d-xl-inline-block" href="{{ route('items.create') }}">Share Item</a>
+                    <div class="dropdown">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center text-dark fw-semibold text-decoration-none" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <img src="{{ auth()->user()->avatar_url }}" class="nh-avatar me-2" style="width:30px;height:30px" alt="">
+                            <span>{{ auth()->user()->name }}</span>
                         </a>
                         <ul class="dropdown-menu dropdown-menu-end">
                             <li><a class="dropdown-item" href="{{ route('profile.edit') }}">My profile</a></li>
@@ -28,14 +70,15 @@
                             @endif
                             <li><hr class="dropdown-divider"></li>
                             <li>
-                                <form method="POST" action="{{ route('logout') }}">@csrf
+                                <form method="POST" action="{{ route('logout') }}">
+                                    @csrf
                                     <button class="dropdown-item">Logout</button>
                                 </form>
                             </li>
                         </ul>
-                    </li>
+                    </div>
                 @endguest
-            </ul>
+            </div>
         </div>
     </div>
 </nav>
