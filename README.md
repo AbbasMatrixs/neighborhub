@@ -3,7 +3,7 @@
 A Laravel web application that connects people living in the same housing society:
 **share and borrow items**, **report and confirm community alerts**, and **post to the community**.
 
-> Final project, Laravel Web Development. Instructor: Qadir Hassan. Team: Hassan Abbas and *(friend's name)*.
+> Final project, Laravel Web Development. Instructor: Qadir Hassan. Team: Hassan Abbas and `<friend name>`.
 
 ## Modules (all with full CRUD)
 
@@ -28,7 +28,15 @@ Everything is free to run: no paid APIs, maps, SMS or payment gateways.
 | Custom middleware | `App\Http\Middleware\IsAdmin` (alias `admin`) protects `/admin/*` |
 | Authorization | Policies: `ItemPolicy`, `AlertPolicy`, `PostPolicy`, `CommentPolicy` |
 | Blade | `layouts/`, `partials/`, `components/` (item, alert, post cards) |
-| Website + admin templates | Bootstrap 5 website, AdminLTE 4 admin; shared `public/css/theme.css` |
+| Website + admin templates | Garo Estate public skin + Bootstrap 5.3, AdminLTE 4 admin; shared `public/css/theme.css` |
+
+## Requirements
+
+- PHP 8.2+
+- Composer
+- MySQL (e.g. XAMPP)
+- Git
+- *(Node.js / `npm install` is not required; Bootstrap 5, AdminLTE 4, and Garo Estate assets load from CDN and `public/garo/`.)*
 
 ## Setup
 
@@ -38,20 +46,37 @@ cd neighborhub
 composer install
 cp .env.example .env
 php artisan key:generate
-# create an empty MySQL database named "neighborhub", then set DB_* in .env
-php artisan migrate --seed
+```
+
+Create an empty MySQL database named `neighborhub`, then update `.env`:
+
+```env
+APP_NAME=NeighborHub
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=neighborhub
+DB_USERNAME=root
+DB_PASSWORD=
+MAIL_MAILER=log
+```
+
+Run migrations, seed demo data, create the storage symlink, and start the server:
+
+```bash
+php artisan migrate:fresh --seed
 php artisan storage:link
 php artisan serve
 ```
 
-Open http://127.0.0.1:8000
+Open http://127.0.0.1:8000 (Admin panel: http://127.0.0.1:8000/admin)
 
 ### Demo accounts
 | Role | Email | Password |
 |---|---|---|
-| Admin | admin@neighborhub.test | password |
-| User | user@neighborhub.test | password |
-| User | ayesha@neighborhub.test | password |
+| Admin | `admin@neighborhub.test` | `password` |
+| User | `user@neighborhub.test` | `password` |
+| User | `ayesha@neighborhub.test` | `password` |
 
 ## How to use
 
@@ -66,17 +91,34 @@ for users, items, alerts and posts. Admins can also promote/demote users.
 
 ```
 app/
-  Http/Controllers/        Item, BorrowRequest, Alert, Post, Comment, Profile, Home
+  Http/Controllers/        Home, Item, BorrowRequest, Alert, Post, Comment, Profile
+  Http/Controllers/Auth/   Login, Register (extended with phone & area)
   Http/Controllers/Admin/  Dashboard, Category, User, Item, Alert, Post
   Http/Middleware/IsAdmin.php
   Http/Requests/           ItemRequest, AlertRequest, PostRequest
   Models/                  User, Category, Item, BorrowRequest, Alert, Post, Comment
-  Policies/                Item, Alert, Post, Comment
-config/neighborhub.php     area suggestions
-database/{migrations,factories,seeders}
-resources/views/{layouts,partials,components,items,borrow_requests,alerts,posts,comments,profile,admin}
+  Policies/                ItemPolicy, AlertPolicy, PostPolicy, CommentPolicy
+config/neighborhub.php     area suggestions for forms
+database/
+  factories/               ItemFactory, AlertFactory, PostFactory
+  migrations/              users profile fields, categories, items, borrow_requests, alerts, alert_confirmations, posts, comments
+  seeders/                 DatabaseSeeder (admin + demo users, categories, sample records)
+public/
+  css/theme.css            shared colours + font (website & AdminLTE)
+  garo/                    Garo Estate public skin assets (css, js, fonts, img, garo-bs5.css)
+resources/views/
+  layouts/                 app.blade.php (public Garo + BS5), admin.blade.php (AdminLTE 4)
+  partials/                navbar, footer, flash, areas, admin-sidebar, admin-search
+  components/              item-card, alert-card, post-card
+  items/                   index, show, create, edit, _form
+  borrow_requests/         index (sent & received)
+  alerts/                  index, show, create, edit, _form
+  posts/                   index, show, create, edit, _form
+  comments/                edit
+  profile/                 edit (profile + avatar upload)
+  auth/                    login, register
+  admin/                   dashboard, categories/, users/, items/, alerts/, posts/
 routes/web.php
-public/css/theme.css       shared colours + font
 ```
 
 ## Database (ER summary)
@@ -95,8 +137,8 @@ Draw the diagram at https://dbdiagram.io and add the screenshot here.
 ## Team
 | Member | Responsibility |
 |---|---|
-| Hassan Abbas | Setup, authentication, layouts, middleware, Module 1, admin panel |
-| *(friend)* | Module 2 (Alerts), Module 3 (Posts & Comments), README, testing |
+| Hassan Abbas | Setup, authentication, layouts, middleware, Module 1 (Share & Borrow), admin panel |
+| `<friend name>` | Module 2 (Community Alerts), Module 3 (Posts & Comments), README, testing |
 
 ## Tech
-Laravel 11/12 · PHP 8.2+ · MySQL · Blade · Bootstrap 5 · AdminLTE 4 · Git/GitHub
+Laravel 12 · PHP 8.2+ · MySQL · Blade · Bootstrap 5 · Garo Estate · AdminLTE 4 · Git/GitHub
