@@ -1,0 +1,39 @@
+/* One shared theme for the website AND the admin panel (consistency requirement). */
+:root {
+  --nh-primary: #0f766e;
+  --nh-primary-dark: #0b5a54;
+  --nh-accent: #f59e0b;
+  --bs-primary: var(--nh-primary);
+  --bs-primary-rgb: 15, 118, 110;
+  --bs-link-color: var(--nh-primary);
+  --bs-link-hover-color: var(--nh-primary-dark);
+  --bs-link-color-rgb: 15, 118, 110;
+  --bs-body-font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+body { font-family: var(--bs-body-font-family); }
+.btn-primary {
+  --bs-btn-bg: var(--nh-primary); --bs-btn-border-color: var(--nh-primary);
+  --bs-btn-hover-bg: var(--nh-primary-dark); --bs-btn-hover-border-color: var(--nh-primary-dark);
+  --bs-btn-active-bg: var(--nh-primary-dark); --bs-btn-active-border-color: var(--nh-primary-dark);
+  --bs-btn-disabled-bg: var(--nh-primary); --bs-btn-disabled-border-color: var(--nh-primary);
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--nh-primary); --bs-btn-border-color: var(--nh-primary);
+  --bs-btn-hover-bg: var(--nh-primary); --bs-btn-hover-border-color: var(--nh-primary);
+  --bs-btn-active-bg: var(--nh-primary); --bs-btn-active-border-color: var(--nh-primary);
+}
+.text-bg-primary, .bg-primary { background-color: var(--nh-primary) !important; }
+.text-primary { color: var(--nh-primary) !important; }
+.page-item.active .page-link { background-color: var(--nh-primary); border-color: var(--nh-primary); }
+.page-link { color: var(--nh-primary); }
+
+/* Website */
+.nh-navbar { background: var(--nh-primary); }
+.nh-hero { background: linear-gradient(135deg, var(--nh-primary), #134e4a); color: #fff; border-radius: 1rem; }
+.nh-card { transition: transform .15s, box-shadow .15s; border: 0; box-shadow: 0 1px 6px rgba(0,0,0,.08); }
+.nh-card:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0,0,0,.12); }
+.nh-card img.card-img-top { height: 180px; object-fit: cover; }
+.nh-footer { background: #134e4a; color: #cbd5e1; }
+.nh-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+.nh-avatar-lg { width: 110px; height: 110px; border-radius: 50%; object-fit: cover; }
+.nh-post-img { max-height: 380px; object-fit: cover; width: 100%; border-radius: .5rem; }

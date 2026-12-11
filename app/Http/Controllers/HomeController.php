@@ -2,27 +2,19 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Models\Alert;
+use App\Models\Item;
+use App\Models\Post;
 
+/** Landing page: a taste of each module. */
 class HomeController extends Controller
 {
-    /**
-     * Create a new controller instance.
-     *
-     * @return void
-     */
-    public function __construct()
+    public function __invoke()
     {
-        $this->middleware('auth');
-    }
-
-    /**
-     * Show the application dashboard.
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
-    public function index()
-    {
-        return view('home');
+        return view('home', [
+            'items'  => Item::with('category')->latest()->take(6)->get(),
+            'alerts' => Alert::withCount('confirmations')->where('status', 'active')->latest()->take(4)->get(),
+            'posts'  => Post::with('author')->withCount('comments')->latest()->take(3)->get(),
+        ]);
     }
 }
