@@ -85,7 +85,7 @@ Open http://127.0.0.1:8000 (Admin panel: http://127.0.0.1:8000/admin)
 for users, items, alerts and posts. Admins can also promote/demote users.
 
 ## Screenshots
-<img width="975" height="457" alt="image" src="https://github.com/user-attachments/assets/3b92f1fe-a72d-4d7f-9634-f7b58c6e70ff" />
+<img width="1724" height="838" alt="image" src="https://github.com/user-attachments/assets/46f19f81-dada-4dd5-a1e7-72baeb77d293" />
 <img width="1870" height="825" alt="image" src="https://github.com/user-attachments/assets/5bd9695c-f3aa-42cd-af39-b43e70dada55" />
 <img width="1746" height="596" alt="image" src="https://github.com/user-attachments/assets/28dd30d3-e456-4b8b-9162-14b69650a329" />
 <img width="1839" height="857" alt="image" src="https://github.com/user-attachments/assets/f1df2b36-26c3-4d20-b422-a0fa3d94d2ca" />
