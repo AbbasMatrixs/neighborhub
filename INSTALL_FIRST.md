@@ -62,7 +62,6 @@ Open http://127.0.0.1:8000
 |-------|--------------------------|----------|
 | Admin | admin@neighborhub.test   | password |
 | User  | user@neighborhub.test    | password |
-| User  | ayesha@neighborhub.test  | password |
 
 Admin panel: http://127.0.0.1:8000/admin
 
