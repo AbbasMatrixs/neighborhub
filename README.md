@@ -39,7 +39,7 @@ Everything is free to run: no paid APIs, maps, SMS or payment gateways.
 ## Setup
 
 ```bash
-git clone https://github.com/<your-username>/neighborhub.git
+git clone https://github.com/AbbasMatrixs/neighborhub.git
 cd neighborhub
 composer install
 cp .env.example .env
