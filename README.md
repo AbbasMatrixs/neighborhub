@@ -90,11 +90,5 @@ for users, items, alerts and posts. Admins can also promote/demote users.
 <img width="1746" height="596" alt="image" src="https://github.com/user-attachments/assets/28dd30d3-e456-4b8b-9162-14b69650a329" />
 <img width="1839" height="857" alt="image" src="https://github.com/user-attachments/assets/f1df2b36-26c3-4d20-b422-a0fa3d94d2ca" />
 
-## Team
-| Member | Responsibility |
-|---|---|
-| Hassan Abbas | Setup, authentication, layouts, middleware, Module 1 (Share & Borrow), admin panel |
-| Adnan | Module 2 (Community Alerts), Module 3 (Posts & Comments), README, testing |
-
 ## Tech
 Laravel 12 · PHP 8.2+ · MySQL · Blade · Bootstrap 5 · Garo Estate · AdminLTE 4 · Git/GitHub
